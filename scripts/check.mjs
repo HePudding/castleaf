@@ -83,17 +83,37 @@ for (const [file, prefix, count] of [['cases', 'A', 20], ['shared-cases', 'S', 1
 }
 
 const { homepage } = json('package.json')
-for (const doc of ['README.md', 'README.en.md']) {
-  assert.ok(read(doc).includes('href="' + homepage + '"'), doc + ' has an outdated website link')
+const root = new URL('../', import.meta.url)
+const pages = dir => readdirSync(new URL(dir, root)).filter(f => f.endsWith('.md')).sort()
+const originals = pages('./').filter(f => f !== 'README.en.md')
+const headings = text => Array.from(text.matchAll(/^(#{1,6})\s+(?:([A-Z]\d\d)\b)?/gm), m => [m[1], m[2]])
+const clauses = text => [...new Set(text.match(/\b(?:[A-Z]\d{2}|[A-Z]-[A-Z])\b/g))].sort()
+const blocks = text => text.match(/```[\s\S]*?```/g) ?? []
+const codes = text => new Set(Array.from(text.matchAll(/(?<!`)`([^`\n]+)`(?!`)/g), m => m[1]))
+
+for (const dir of ['', 'en/', 'ja/', 'ko/']) {
+  if (dir) assert.deepEqual(pages(dir), originals, dir + ' missing or extra translations')
+  assert.ok(read(dir + 'README.md').includes('href="' + homepage + dir + '"'), dir + 'README website link')
+  for (const name of originals) {
+    const doc = dir + name
+    const src = read(doc)
+    if (dir) {
+      const original = read(name)
+      assert.deepEqual(headings(src), headings(original), doc + ' section order or numbers')
+      assert.deepEqual(clauses(src), clauses(original), doc + ' clause or test IDs')
+      assert.deepEqual(blocks(src), blocks(original), doc + ' code samples')
+      const translated = codes(src)
+      for (const literal of codes(original)) assert.ok(translated.has(literal), doc + ' missing literal ' + literal)
+    }
+    for (const [, target] of src.matchAll(/(?:\]\(|\b(?:src|href)=")([^)"\s]+)/g)) {
+      const path = target.split('#')[0]
+      if (!path || path.includes('://')) continue
+      const resolved = new URL(path, new URL(doc, root))
+      assert.ok(existsSync(resolved), doc + ' → ' + path)
+      if (path.endsWith('.md')) assert.equal(new URL('.', resolved).href, new URL(dir || '.', root).href, doc + ' crosses languages at ' + path)
+    }
+  }
 }
 assert.ok(read('public/robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', homepage).href))
 assert.ok(read('REFERENCE.md').includes(new URL('download/castleaf.zip', homepage).href))
-
-const root = new URL('../', import.meta.url)
-for (const doc of readdirSync(root).filter(name => name.endsWith('.md'))) {
-  for (const [, target] of read(doc).matchAll(/(?:\]\(|\b(?:src|href)=")([^)"\s]+)/g)) {
-    const path = target.split('#')[0]
-    if (path && !path.includes('://')) assert.ok(existsSync(new URL(path, root)), doc + ' → ' + path)
-  }
-}
-console.log('Example schemas, bindings, test case IDs, website URLs and local document links passed.')
+console.log('Example schemas, card bindings, test IDs, translated sections, code samples and links passed.')

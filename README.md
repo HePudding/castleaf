@@ -9,10 +9,12 @@
 <p align="center">
   <a href="https://castleaf.pudding.ing/">在线阅读</a> ·
   <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">下载候选版 1.0.0-rc.5</a> ·
-  <a href="https://github.com/HePudding/castleaf/blob/main/README.en.md">English</a>
+  <a href="https://castleaf.pudding.ing/en/README">English</a> ·
+  <a href="https://castleaf.pudding.ing/ja/README">日本語</a> ·
+  <a href="https://castleaf.pudding.ing/ko/README">한국어</a>
 </p>
 
-CastLeaf 是一套开放的 AI 角色扮演规范。用一张**世界卡（`.wld`）**写下世界的日常和过去发生的事，再为每个人写一张**角色卡（`.chr`）**，记录性格、说话方式和亲身经历。
+CastLeaf 是一套开放的 AI 角色扮演规范。用一张**世界卡**（`.wld`）写下世界的日常和过去发生的事，再为每个人写一张**角色卡**（`.chr`），记录性格、说话方式和亲身经历。
 
 同一晚，灯光师看见有人在台阶下等孙女，放映员隔着墙只听见两下轻敲。后来，放映员从信里知道了原委。两人都知道发生了什么，**只有灯光师能说「我亲眼看见了」。**
 
@@ -25,7 +27,7 @@ CastLeaf 是一套开放的 AI 角色扮演规范。用一张**世界卡（`.wld
 | [岑灯 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) | 在旧船坞值晚班，你负责什么？ | 说出自己的值班职责，知道最后一个人走稳有多重要。 |
 | [乔野 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip) | 你从放映室看见台阶下的人了吗？ | 分清那晚听到的声音和后来读到的信。 |
 
-只想看文件？直接打开 <a href="./examples/cards/cen.chr" download>岑灯.chr</a>、<a href="./examples/cards/qiao.chr" download>乔野.chr</a> 和 <a href="./examples/cards/harbor.wld" download>灯港.wld</a>。两种文件都是 UTF-8 JSON，用文本编辑器就能改。整套规范的源码 ZIP 用于阅读和开发，导入角色请选上表的小包。
+只想看文件？直接打开 <a href="./examples/cards/cen.chr" download>cen.chr</a>、<a href="./examples/cards/qiao.chr" download>qiao.chr</a> 和 <a href="./examples/cards/harbor.wld" download>harbor.wld</a>。两种文件都是 UTF-8 JSON，用文本编辑器就能改。整套规范的源码 ZIP 用于阅读和开发，导入角色请选上表的小包。
 
 ## 写自己的角色，分五步
 

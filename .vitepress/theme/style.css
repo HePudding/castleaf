@@ -99,3 +99,60 @@
 @media(prefers-reduced-motion:reduce) {
   .chapters svg { transition: none }
 }
+
+:root:lang(ja) {
+  --vp-font-family-base: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --paper-title: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+:root:lang(ko) {
+  --vp-font-family-base: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --paper-title: Georgia, "AppleMyungjo", "Batang", serif;
+}
+:lang(ko) .world, :lang(ko) .vp-doc { word-break: keep-all; overflow-wrap: anywhere }
+.section-alias { position: absolute; scroll-margin-top: calc(var(--vp-nav-height) + 38px) }
+.world h1 { text-wrap: balance }
+.world .actions { flex-wrap: wrap }
+.world .actions a { white-space: nowrap }
+:lang(ja) .world h1 { font-size: clamp(30px, 4.25vw, 58px); line-height: 1.35; word-break: keep-all }
+:lang(en) .world h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1.1 }
+:lang(ko) .world h1 { font-size: clamp(34px, 4.6vw, 65px) }
+@media (max-width: 820px) {
+  :lang(ja) .world h1 { font-size: clamp(26px, 8.4vw, 46px) }
+  :lang(en) .world h1 { font-size: clamp(32px, 10.8vw, 57px) }
+  :lang(ko) .world h1 { font-size: clamp(25px, 7.8vw, 46px) }
+  .world .actions .primary { gap: 8px }
+  .world .edition { row-gap: 2px }
+}
+@media (max-width: 410px) {
+  .world .actions a { padding-inline: 12px; font-size: 14px; gap: 6px }
+}
+
+/* Keep the locale menu visible when the theme collapses its secondary actions. */
+@media (max-width: 1279px) {
+  .VPNavBar .VPNavBarTranslations.translations { display: flex; align-items: center }
+  .VPNavBar .VPNavBarTranslations > .button { padding-inline: 8px }
+  .VPNavBar .VPNavBarExtra .translations { display: none }
+  .VPNavBar .VPNavBarExtra .translations + .group { border: 0; padding-top: 0 }
+}
+@media (min-width: 768px) and (max-width: 1120px) {
+  .VPNavBar .DocSearch-Button-Placeholder, .VPNavBar .DocSearch-Button-Keys { display: none }
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon { top: 0; margin: 0; width: 16px; height: 16px }
+  .VPNavBar .DocSearch-Button { padding: 0; width: 40px; justify-content: center }
+  .VPNavBar .VPNavBarMenuLink { padding-inline: 8px }
+  .VPNavBar .VPNavBarSearch { padding-left: 18px }
+}
+@media (max-width: 767px) {
+  .VPNavBar .content-body { column-gap: 0 }
+  .VPNavBar .menu + .translations::before { display: none }
+  .VPNavBar .VPNavBarTranslations .text-icon { display: none }
+  .VPNavBar .VPNavBarTranslations > .button { padding-inline: 12px }
+  .VPNavBar .VPNavBarTranslations .option-icon { font-size: 18px }
+  .VPNavBar.screen-open .VPNavBarTranslations { visibility: hidden }
+  .world .edition { font-size: 12px; letter-spacing: .025em; gap: 2px 8px }
+  .world .file-info { text-wrap: pretty }
+}
+@media (max-width: 350px) {
+  .VPNavBar .wrapper { padding-left: 14px }
+  .VPNavBarTitle .title { font-size: 20px }
+  .world .actions a { width: 100% }
+}

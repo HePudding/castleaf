@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "vitepress dev",
     "test": "node scripts/check.mjs",
-    "build": "vitepress build",
+    "build": "vitepress build && node scripts/check-site.mjs",
     "preview": "vitepress preview",
     "pack:zip": "node scripts/package.mjs"
   },

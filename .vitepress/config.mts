@@ -1,86 +1,95 @@
-import { defineConfig } from 'vitepress'
-import { cpSync, readFileSync, writeFileSync } from 'node:fs'
+import { defineConfig, type HeadConfig } from 'vitepress'
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { homepage, version } from '../package.json'
+import { languages, keys, labels, locales, searchLocales } from './locales.mts'
 
-const groups = [
-  { text: '写角色', items: [
-    { text: '五步入门', link: '/README' },
-    { text: 'English guide', link: '/README.en' },
-    { text: '角色卡 .chr 与世界卡 .wld', link: '/cards' },
-    { text: '创作手册', link: '/authoring' },
-    { text: '角色表演要求', link: '/performance' }
-  ] },
-  { text: '世界设定与运行', items: [
-    { text: '文件格式', link: '/format' },
-    { text: '共享世界与人物经历', link: '/shared-world' },
-    { text: '世界书检索', link: '/resolution' },
-    { text: '应用如何生成回复', link: '/runtime' },
-    { text: 'Agent 工作模式', link: '/agent' }
-  ] },
-  { text: '测试与发布', items: [
-    { text: '基础验收', link: '/conformance' },
-    { text: '共享世界验收', link: '/shared-conformance' },
-    { text: '工作模式验收', link: '/agent-conformance' },
-    { text: '规范索引与版本记录', link: '/REFERENCE' },
-    { text: '参与修订', link: '/CONTRIBUTING' }
-  ] }
-]
+const localPath = (path: string) => path.replace(/^(?:en|ja|ko)\//, '')
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'CastLeaf',
-  description: '面向作者与开发者的角色卡、世界书与 AI 角色表演开放规范',
+  description: languages.root.description,
+  locales,
+  srcExclude: ['README.en.md'],
   cleanUrls: true,
   sitemap: { hostname: homepage },
-  transformHead({ pageData }) {
-    if (pageData.relativePath === '404.md') return []
+  transformPageData(pageData) {
+    if (pageData.relativePath === '404.md') return
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     const url = new URL(path, homepage).href
-    return [
+    if (localPath(path) === 'README') {
+      const key = keys.find(k => path.startsWith(k + '/')) ?? 'root'
+      pageData.title = labels[key].sections[0][1]
+    }
+    const alternates: HeadConfig[] = [...keys.map(k => languages[k]), { lang: 'x-default', prefix: '/' }]
+      .map(({ lang, prefix }) => ['link', {
+        rel: 'alternate', hreflang: lang, href: new URL(prefix + localPath(path), homepage).href
+      }])
+    // Page-level tags also update on client-side navigation and language changes.
+    pageData.frontmatter.head = [
+      ...(pageData.frontmatter.head ?? []),
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:url', content: url }],
-      ['meta', { property: 'og:site_name', content: 'CastLeaf' }]
+      ['meta', { property: 'og:site_name', content: 'CastLeaf' }],
+      ...alternates
     ]
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/mark.svg' }],
     ['meta', { name: 'theme-color', content: '#13645b' }]
   ],
+  markdown: {
+    config(md) {
+      // The language menu preserves the fragment. Keep each translation's own
+      // permalinks and accept its siblings' fragments at the equivalent heading.
+      const render = md.renderer.rules.heading_open
+      md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
+        const tag = render?.(tokens, i, options, env, self) ?? self.renderToken(tokens, i, options)
+        if (!env.relativePath || !env.path) return tag
+        if (!env.headingAliases) {
+          const file = localPath(env.relativePath)
+          const root = env.path.slice(0, -env.relativePath.length)
+          const aliases: Set<string>[] = []
+          for (const key of keys) {
+            const sibling = resolve(root, languages[key].prefix.slice(1), file)
+            if (sibling === resolve(env.path) || !existsSync(sibling)) continue
+            const headings = readFileSync(sibling, 'utf8').match(/^#{1,6} .+$/gm) ?? []
+            const parsed = md.parse(headings.join('\n\n'), {})
+            parsed.filter(token => token.type === 'heading_open').forEach((heading, j) => {
+              const id = heading.attrGet('id')
+              if (id) (aliases[j] ??= new Set()).add(id)
+            })
+          }
+          env.headingAliases = aliases
+          env.headingNumber = 0
+        }
+        const ids: Set<string> = env.headingAliases[env.headingNumber++] ?? new Set()
+        ids.delete(tokens[i].attrGet('id') ?? '')
+        return tag + Array.from(ids, id =>
+          '<span class="section-alias" aria-hidden="true" id="' + md.utils.escapeHtml(id) + '"></span>'
+        ).join('')
+      }
+    }
+  },
   themeConfig: {
     logo: '/mark.svg',
     socialLinks: [{ icon: 'github', link: 'https://github.com/HePudding/castleaf' }],
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '两种卡怎么用', link: '/cards' },
-      { text: '创作手册', link: '/authoring' },
-      { text: '规范索引', link: '/REFERENCE' },
-      { text: '下载 ZIP', link: '/download/castleaf.zip', target: '_self' }
-    ],
-    sidebar: groups,
-    outline: { level: [2, 3], label: '本页目录' },
-    docFooter: { prev: '上一篇', next: '下一篇' },
-    sidebarMenuLabel: '目录', returnToTopLabel: '回到顶部', skipToContentLabel: '跳到正文',
-    darkModeSwitchLabel: '外观', lightModeSwitchTitle: '使用浅色', darkModeSwitchTitle: '使用深色',
-    notFound: { title: '找不到这一页', quote: '可以从规范索引找到你需要的章节。', linkLabel: '返回首页', linkText: '返回首页' },
+    i18nRouting: true,
     search: { provider: 'local', options: {
+      locales: searchLocales,
       miniSearch: { options: {
         tokenize(text) {
-          const words = text.toLowerCase().match(/[a-z0-9_.-]+|[\u3400-\u9fff]+/g) || []
+          // This function also runs in the browser, where build-time imports are unavailable.
+          const words = text.normalize('NFKC').toLowerCase()
+            .match(/[a-z0-9]+|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]+/g) || []
           return words.flatMap(word => {
-            if (!/^[\u3400-\u9fff]/.test(word) || word.length < 2) return [word]
-            return Array.from(word.slice(1), (_, i) => word.slice(i, i+2))
+            if (/^[a-z0-9]/.test(word) || word.length < 2) return [word]
+            return Array.from(word.slice(1), (_, i) => word.slice(i, i + 2))
           })
         }
-      }},
-      translations: {
-        button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
-        modal: { displayDetails: '显示详情', resetButtonTitle: '清空', backButtonTitle: '返回',
-          noResultsText: '找不到相关内容', footer: { selectText: '选择', selectKeyAriaLabel: '回车',
-          navigateText: '切换', navigateUpKeyAriaLabel: '上', navigateDownKeyAriaLabel: '下',
-          closeText: '关闭', closeKeyAriaLabel: '退出' } }
-      }
-    }}
+      } }
+    } }
   },
   buildEnd({ srcDir, outDir }) {
     const worker = resolve(outDir, '_worker.js')

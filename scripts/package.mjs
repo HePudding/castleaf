@@ -7,7 +7,7 @@ import { unzipSync, zipSync } from 'fflate'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const files = [
-  'LICENSE', 'package.json', 'package-lock.json', '.gitignore', '.gitattributes', '.vitepress/config.mts',
+  'LICENSE', 'package.json', 'package-lock.json', '.gitignore', '.gitattributes', '.vitepress/config.mts', '.vitepress/locales.mts',
   'package.schema.json', 'shared.schema.json', 'agent.schema.json', 'cards.schema.json',
 ]
 
@@ -21,6 +21,7 @@ function collect(dir, pattern) {
 }
 
 collect('', /\.md$/)
+for (const locale of ['en', 'ja', 'ko']) collect(locale, /\.md$/)
 collect('examples', /\.(json|chr|wld)$/)
 collect('.vitepress/theme', /\.(ts|vue|css)$/)
 collect('public', /\.(svg|ico)$|^(_headers|_redirects|_routes\.json|_worker\.js|robots\.txt)$/)
