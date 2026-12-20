@@ -82,6 +82,13 @@ for (const [file, prefix, count] of [['cases', 'A', 20], ['shared-cases', 'S', 1
   for (let i = 1; i <= count; i++) assert.ok(cases.has(prefix + String(i).padStart(2, '0')))
 }
 
+const { homepage } = json('package.json')
+for (const doc of ['README.md', 'README.en.md']) {
+  assert.ok(read(doc).includes('href="' + homepage + '"'), doc + ' has an outdated website link')
+}
+assert.ok(read('public/robots.txt').includes('Sitemap: ' + new URL('sitemap.xml', homepage).href))
+assert.ok(read('REFERENCE.md').includes(new URL('download/castleaf.zip', homepage).href))
+
 const root = new URL('../', import.meta.url)
 for (const doc of readdirSync(root).filter(name => name.endsWith('.md'))) {
   for (const [, target] of read(doc).matchAll(/(?:\]\(|\b(?:src|href)=")([^)"\s]+)/g)) {
@@ -89,4 +96,4 @@ for (const doc of readdirSync(root).filter(name => name.endsWith('.md'))) {
     if (path && !path.includes('://')) assert.ok(existsSync(new URL(path, root)), doc + ' → ' + path)
   }
 }
-console.log('Example schemas, bindings, test case IDs and local document links passed.')
+console.log('Example schemas, bindings, test case IDs, website URLs and local document links passed.')

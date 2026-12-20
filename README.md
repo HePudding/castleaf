@@ -7,7 +7,7 @@
 <p align="center"><strong>让 AI 按角色的性格做选择，按角色的经历说话。</strong></p>
 
 <p align="center">
-  <a href="https://rpworld.pages.dev/">在线阅读</a> ·
+  <a href="https://castleaf.pudding.ing/">在线阅读</a> ·
   <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">下载候选版 1.0.0-rc.5</a> ·
   <a href="https://github.com/HePudding/castleaf/blob/main/README.en.md">English</a>
 </p>

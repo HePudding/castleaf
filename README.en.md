@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/HePudding/castleaf#readme">简体中文</a> ·
-  <a href="https://rpworld.pages.dev/">Documentation in Chinese</a> ·
+  <a href="https://castleaf.pudding.ing/">Documentation in Chinese</a> ·
   <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">Downloads</a>
 </p>
 

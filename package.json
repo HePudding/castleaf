@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/HePudding/castleaf.git"
   },
-  "homepage": "https://rpworld.pages.dev/",
+  "homepage": "https://castleaf.pudding.ing/",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",

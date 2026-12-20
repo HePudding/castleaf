@@ -37,7 +37,9 @@
 
 用 `npm test` 检查示例文件结构和配对，再用 `npm run build` 生成网站，输出在 `.vitepress/dist`。用 `npm run pack:zip` 打包到 `.vitepress/release`。其中 `cen.zip`、`qiao.zip` 可以分别导入，`castleaf-<版本>.zip` 包含整套规范和文档站源码。
 
-部署到 Cloudflare Pages 时，下载入口优先通过 `RELEASES` 绑定读取 R2 中对应版本的源码包。没有绑定或找不到文件时，会跳转到 GitHub 的[发布页](https://github.com/HePudding/castleaf/releases)下载同一版本。
+[在线文档的 ZIP](https://castleaf.pudding.ing/download/castleaf.zip) 随站点更新，文件名以 `-docs.zip` 结尾。[GitHub 发布页](https://github.com/HePudding/castleaf/releases)保留每次发布时的原包。需要复现某次发布时，请使用对应标签下的文件。
+
+部署到 Cloudflare Pages 时，下载入口通过 `RELEASES` 绑定读取 R2 中对应版本的源码包。没有绑定或找不到文件时，会跳转到 GitHub 下载同一版本的发布包。
 
 ## 版本记录
 

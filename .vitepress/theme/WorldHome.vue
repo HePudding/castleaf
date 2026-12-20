@@ -11,7 +11,7 @@ const chapters = [
   <main class="world">
     <section class="intro">
       <div class="copy">
-        <p class="edition">AI 角色扮演开放规范 <span aria-hidden="true">/</span> {{ version }}</p>
+        <p class="edition">CastLeaf · AI 角色扮演开放规范 <span>{{ version }}</span></p>
         <h1>角色卡<span>与</span>世界书</h1>
         <p class="lede">让 AI 像故事里的人一样说话、做选择。<br>写清角色在乎什么，经历过什么，还有哪些事不知道。</p>
         <div class="actions">

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { cpSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { version } from '../package.json'
+import { homepage, version } from '../package.json'
 
 const groups = [
   { text: '写角色', items: [
@@ -32,7 +32,17 @@ export default defineConfig({
   title: 'CastLeaf',
   description: '面向作者与开发者的角色卡、世界书与 AI 角色表演开放规范',
   cleanUrls: true,
-  sitemap: { hostname: 'https://rpworld.pages.dev' },
+  sitemap: { hostname: homepage },
+  transformHead({ pageData }) {
+    if (pageData.relativePath === '404.md') return []
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = new URL(path, homepage).href
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:site_name', content: 'CastLeaf' }]
+    ]
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/mark.svg' }],
     ['meta', { name: 'theme-color', content: '#13645b' }]

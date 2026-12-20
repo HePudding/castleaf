@@ -12,7 +12,7 @@ export default {
     if (!file) return Response.redirect(`https://github.com/HePudding/castleaf/releases/download/v${version}/${filename}`, 302)
     return new Response(head ? null : file.body, { headers: {
       'Content-Type': 'application/zip',
-      'Content-Disposition': 'attachment; filename="' + filename + '"',
+      'Content-Disposition': 'attachment; filename="castleaf-' + version + '-docs.zip"',
       'Content-Length': String(file.size),
       'Cache-Control': 'public, max-age=0, must-revalidate',
       'X-Content-Type-Options': 'nosniff',
