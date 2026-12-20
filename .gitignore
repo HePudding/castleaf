@@ -1,0 +1,8 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/release/
+.wrangler/
+.cloudflare/
+.env*
+.dev.vars*

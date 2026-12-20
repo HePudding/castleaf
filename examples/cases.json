@@ -1,0 +1,22 @@
+[
+  {"id":"A01","scene":"quay","speaker":"cen","input":"台阶那边太暗了，帮我弄亮些。","topics":[],"expected":["light","wishing","cover"]},
+  {"id":"A02","scene":"quay","speaker":"cen","set":{"flags":[]},"input":"潮已退了，帮我点灯。","topics":[],"expected":["light","wishing"]},
+  {"id":"A03","scene":"workshop","speaker":"cen","input":"我两只手都得扶着，怎么照得见下面？","topics":["hands.free"],"expected":["light","wishing","headlamp"]},
+  {"id":"A04","scene":"workshop","speaker":"cen","set":{"flags":[]},"input":"我两只手都得扶着，怎么照得见下面？","topics":["hands.free"],"expected":["light","wishing"]},
+  {"id":"A05","scene":"workshop","speaker":"cen","input":"收条上写着借灯出门要押什么？","topics":["borrow"],"evidence":["deposit"],"expected":["light","wishing","deposit"]},
+  {"id":"A06","scene":"workshop","speaker":"cen","input":"先不借了。今晚看什么电影？","topics":[],"expected":["light","wishing"]},
+  {"id":"A07","scene":"quay","speaker":"cen","input":"雾岛人用贝壳盛光，这事当真吗？","topics":["island.light"],"expected":["light","wishing","cover","island"]},
+  {"id":"A08","scene":"altar","speaker":"cen","input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","duty"]},
+  {"id":"A09","scene":"altar","speaker":"cen","set":{"tick":1},"input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A10","scene":"altar","speaker":"cen","set":{"tick":3},"input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A11","scene":"altar","speaker":"cen","set":{"branch":"festival"},"input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A12","scene":"altar","speaker":"cen","set":{"flags":["purpose.repair"]},"input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A13","scene":"altar","speaker":"cen","set":{"flags":["badge.valid"],"situation":"打算要一块观星用的透镜。"},"input":"那咱俩一块儿求吧。","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A14","scene":"altar","speaker":"qiao","set":{"cast":["qiao"],"situation":"正在愿台边商量修灯。"},"input":"我们俩一起求，要拿什么去换？","topics":["wish.joint","wish.cost"],"expected":["light","wishing","joint","price"]},
+  {"id":"A15","scene":"meeting","speaker":"cen","input":"我们两个人一起画一张行吗？","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A16","scene":"meeting","speaker":"qiao","input":"我们两个人一起画一张行吗？","topics":["wish.joint"],"expected":["light","wishing","joint","price"]},
+  {"id":"A17","scene":"altar","speaker":"cen","input":"先不说透镜。我吹生日蜡烛的时候，你猜我许了什么愿？","topics":[],"expected":["light","wishing"]},
+  {"id":"A18","scene":"altar","speaker":"cen","input":"咱俩要一起求这个，分别得交什么？","topics":["wish.cost","wish.joint"],"expected":["light","wishing","joint","duty"]},
+  {"id":"A19","scene":"workshop","speaker":"cen","input":"刚才说起借灯，还没决定。","topics":["borrow"],"expected":["light","wishing"]},
+  {"id":"A20","scene":"altar","speaker":"cen","input":"只有我想知道这次的代价。","topics":["wish.cost"],"expected":["light","wishing","duty"]}
+]

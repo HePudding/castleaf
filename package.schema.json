@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "角色扮演资料包 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "revision", "language", "title"],
+  "anyOf": [
+    { "properties": { "characters": true }, "required": ["characters"] },
+    { "properties": { "world": true }, "required": ["world"] }
+  ],
+  "dependentRequired": {
+    "world": ["sources"],
+    "scenes": ["world", "characters"]
+  },
+  "properties": {
+    "format": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "revision": { "$ref": "#/$defs/positiveInteger" },
+    "language": { "$ref": "#/$defs/text" },
+    "title": { "$ref": "#/$defs/text" },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/character" }
+    },
+    "world": { "$ref": "#/$defs/world" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scene" }
+    },
+    "extensions": {
+      "title": "按反向域名区分的扩展数据",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$": {}
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,63}$"
+    },
+    "positiveInteger": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "channel": {
+      "enum": ["private", "group"]
+    },
+    "character": {
+      "title": "角色",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "role", "identity", "motives", "tensions", "voice",
+        "relationships", "repair", "examples"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "role": { "$ref": "#/$defs/text" },
+        "identity": { "$ref": "#/$defs/text" },
+        "motives": { "$ref": "#/$defs/text" },
+        "tensions": { "$ref": "#/$defs/text" },
+        "voice": { "$ref": "#/$defs/text" },
+        "relationships": { "$ref": "#/$defs/text" },
+        "repair": { "$ref": "#/$defs/text" },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/example" }
+        },
+        "openings": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "example": {
+      "title": "表演示例",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["situation", "user", "reply"],
+      "properties": {
+        "situation": { "$ref": "#/$defs/text" },
+        "user": { "$ref": "#/$defs/text" },
+        "reply": { "$ref": "#/$defs/text" }
+      }
+    },
+    "world": {
+      "title": "世界",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "facts"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/fact" }
+        }
+      }
+    },
+    "fact": {
+      "title": "世界书条目",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "layer", "status", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/text" },
+        "layer": { "enum": ["core", "scene", "detail", "evidence"] },
+        "status": { "enum": ["fact", "report", "belief"] },
+        "sources": { "$ref": "#/$defs/ids" },
+        "topics": { "$ref": "#/$defs/ids" },
+        "cues": { "$ref": "#/$defs/texts" },
+        "exclude": { "$ref": "#/$defs/texts" },
+        "requires": { "$ref": "#/$defs/ids" },
+        "overrides": { "$ref": "#/$defs/ids" },
+        "scope": { "$ref": "#/$defs/scope" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "layer": { "enum": ["detail", "evidence"] } } },
+          "then": { "properties": { "topics": true, "cues": true }, "required": ["topics", "cues"] },
+          "else": { "properties": { "exclude": false } }
+        },
+        {
+          "if": { "properties": { "overrides": true }, "required": ["overrides"] },
+          "then": {
+            "properties": {
+              "scope": true,
+              "status": { "const": "fact" },
+              "layer": { "enum": ["core", "scene", "detail"] }
+            },
+            "required": ["scope"]
+          }
+        },
+        {
+          "if": { "properties": { "layer": { "const": "scene" } } },
+          "then": { "properties": { "scope": true }, "required": ["scope"] }
+        }
+      ]
+    },
+    "scope": {
+      "title": "适用范围",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "places": { "$ref": "#/$defs/ids" },
+        "branches": { "$ref": "#/$defs/ids" },
+        "knowers": { "$ref": "#/$defs/ids" },
+        "audience": { "$ref": "#/$defs/ids" },
+        "flags": { "$ref": "#/$defs/ids" },
+        "from": { "$ref": "#/$defs/positiveInteger" },
+        "until": { "$ref": "#/$defs/positiveInteger" },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/channel" }
+        }
+      }
+    },
+    "source": {
+      "title": "来源",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "locator"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "locator": { "$ref": "#/$defs/text" },
+        "excerpt": { "$ref": "#/$defs/text" }
+      }
+    },
+    "scene": {
+      "title": "场景",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "place", "branch", "tick", "channel", "cast", "situation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "place": { "$ref": "#/$defs/id" },
+        "branch": { "$ref": "#/$defs/id" },
+        "tick": { "$ref": "#/$defs/positiveInteger" },
+        "channel": { "$ref": "#/$defs/channel" },
+        "cast": { "$ref": "#/$defs/ids" },
+        "flags": { "$ref": "#/$defs/ids" },
+        "situation": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

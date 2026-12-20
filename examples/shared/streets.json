@@ -1,0 +1,78 @@
+{
+  "kind": "volume",
+  "format": "1.0",
+  "id": "streets",
+  "revision": 1,
+  "world": "harbor",
+  "title": "日用与行旅",
+  "sources": [
+    {
+      "id": "book",
+      "title": "夜班手册",
+      "locator": "灯港设定 1 · 照明和夜渡"
+    }
+  ],
+  "facts": [
+    {
+      "id": "light",
+      "layer": "core",
+      "status": "fact",
+      "text": "灯港的家灯和街灯不接电。把掌心的一点微光送进灯芯就能点亮。",
+      "sources": [
+        "book"
+      ]
+    },
+    {
+      "id": "cover",
+      "layer": "scene",
+      "status": "fact",
+      "text": "涨潮时点码头露天街灯，先扣好防潮罩。",
+      "scope": {
+        "places": [
+          "pier"
+        ],
+        "flags": [
+          "tide.high"
+        ]
+      },
+      "requires": [
+        "light"
+      ],
+      "sources": [
+        "book"
+      ]
+    },
+    {
+      "id": "boat",
+      "layer": "detail",
+      "status": "fact",
+      "text": "末班船以渡口第三声铃为准。第一声收票，第二声收绳，第三声才离岸。",
+      "topics": [
+        "boat.last"
+      ],
+      "cues": [
+        "赶末班",
+        "还能上船吗",
+        "响到第几声"
+      ],
+      "sources": [
+        "book"
+      ]
+    },
+    {
+      "id": "bell.note",
+      "layer": "evidence",
+      "status": "report",
+      "text": "夜班手册的页边批注写着，早年的第三声铃由守灯人来敲。",
+      "topics": [
+        "boat.history"
+      ],
+      "cues": [
+        "从前谁敲铃"
+      ],
+      "sources": [
+        "book"
+      ]
+    }
+  ]
+}

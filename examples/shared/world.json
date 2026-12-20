@@ -1,0 +1,40 @@
+{
+  "kind": "world",
+  "format": "1.0",
+  "id": "harbor",
+  "revision": 1,
+  "title": "灯港 · 散场以后",
+  "language": "zh-CN",
+  "people": [
+    {
+      "id": "cen",
+      "name": "岑灯"
+    },
+    {
+      "id": "qiao",
+      "name": "乔野"
+    },
+    {
+      "id": "su",
+      "name": "苏姨"
+    }
+  ],
+  "volumes": [
+    {
+      "id": "streets",
+      "revision": 1
+    },
+    {
+      "id": "log",
+      "revision": 1
+    },
+    {
+      "id": "lamps",
+      "revision": 1
+    },
+    {
+      "id": "films",
+      "revision": 1
+    }
+  ]
+}

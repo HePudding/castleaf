@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "共享世界 1.0 · 世界卡、分卷与绑定",
+  "oneOf": [
+    { "$ref": "#/$defs/world" },
+    { "$ref": "#/$defs/volume" },
+    { "$ref": "#/$defs/binding" }
+  ],
+  "$defs": {
+    "id": { "$ref": "package.schema.json#/$defs/id" },
+    "number": { "$ref": "package.schema.json#/$defs/positiveInteger" },
+    "text": { "$ref": "package.schema.json#/$defs/text" },
+    "pin": {
+      "type": "object", "additionalProperties": false, "required": ["id", "revision"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "revision": { "$ref": "#/$defs/number" } }
+    },
+    "person": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/text" } }
+    },
+    "world": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "format", "id", "revision", "title", "language", "people", "volumes"],
+      "properties": {
+        "kind": { "const": "world" }, "format": { "const": "1.0" },
+        "id": { "$ref": "#/$defs/id" }, "revision": { "$ref": "#/$defs/number" },
+        "title": { "$ref": "#/$defs/text" }, "language": { "$ref": "#/$defs/text" },
+        "people": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/person" } },
+        "volumes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/pin" } }
+      }
+    },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "branch", "tick", "summary", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "branch": { "$ref": "#/$defs/id" },
+        "tick": { "$ref": "#/$defs/number" }, "summary": { "$ref": "#/$defs/text" },
+        "participants": { "$ref": "package.schema.json#/$defs/ids" },
+        "sources": { "$ref": "package.schema.json#/$defs/ids" }
+      }
+    },
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["person", "kind", "fact"],
+      "properties": {
+        "person": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["profile", "duty", "memory", "relation"] },
+        "target": { "$ref": "#/$defs/id" },
+        "event": { "$ref": "#/$defs/id" },
+        "via": { "enum": ["participant", "witness", "told", "read", "inferred"] },
+        "fact": { "$ref": "package.schema.json#/$defs/fact" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "relation" } } },
+          "then": { "properties": { "target": true }, "required": ["target"] },
+          "else": { "properties": { "target": false } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "memory" } } },
+          "then": { "properties": { "event": true, "via": true }, "required": ["event", "via"] }
+        }
+      ],
+      "dependentRequired": { "event": ["via"], "via": ["event"] }
+    },
+    "volume": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "format", "id", "revision", "world", "title"],
+      "properties": {
+        "kind": { "const": "volume" }, "format": { "const": "1.0" },
+        "id": { "$ref": "#/$defs/id" }, "revision": { "$ref": "#/$defs/number" },
+        "world": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "package.schema.json#/$defs/source" } },
+        "facts": { "type": "array", "minItems": 1, "items": { "$ref": "package.schema.json#/$defs/fact" } },
+        "events": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/event" } },
+        "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
+      },
+      "anyOf": [
+        { "properties": { "sources": true }, "required": ["sources"] },
+        { "properties": { "facts": true }, "required": ["facts"] },
+        { "properties": { "events": true }, "required": ["events"] },
+        { "properties": { "entries": true }, "required": ["entries"] }
+      ]
+    },
+    "role": {
+      "type": "object", "additionalProperties": false,
+      "required": ["card", "character", "person"],
+      "properties": {
+        "card": { "$ref": "#/$defs/pin" },
+        "character": { "$ref": "#/$defs/id" }, "person": { "$ref": "#/$defs/id" }
+      }
+    },
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "format", "id", "revision", "world", "roles"],
+      "properties": {
+        "kind": { "const": "binding" }, "format": { "const": "1.0" },
+        "id": { "$ref": "#/$defs/id" }, "revision": { "$ref": "#/$defs/number" },
+        "world": { "$ref": "#/$defs/pin" },
+        "roles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/role" } }
+      }
+    }
+  }
+}

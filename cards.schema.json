@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "角色卡 .chr 与世界卡 .wld 1.0",
+  "oneOf": [
+    { "$ref": "#/$defs/characterPack" },
+    { "$ref": "#/$defs/worldPack" }
+  ],
+  "$defs": {
+    "id": { "$ref": "package.schema.json#/$defs/id" },
+    "characterPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "format", "card", "binding", "personal"],
+      "properties": {
+        "kind": { "const": "character-pack" },
+        "format": { "const": "1.0" },
+        "card": {
+          "$ref": "package.schema.json",
+          "type": "object",
+          "required": ["characters"],
+          "properties": {
+            "characters": { "type": "array", "maxItems": 1 },
+            "world": false,
+            "scenes": false,
+            "extensions": {
+              "type": "object",
+              "properties": {
+                "spec.agent": { "$ref": "agent.schema.json" },
+                "ing.pudding.vita.player": { "$ref": "#/$defs/player" }
+              }
+            }
+          }
+        },
+        "binding": {
+          "$ref": "shared.schema.json#/$defs/binding",
+          "type": "object",
+          "properties": { "roles": { "type": "array", "maxItems": 1 } }
+        },
+        "personal": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "anyOf": [
+        { "properties": { "entries": true }, "required": ["entries"] },
+        { "properties": { "facts": true }, "required": ["facts"] }
+      ],
+      "dependentRequired": { "positions": ["entries"], "factPositions": ["facts"] },
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "entries": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "shared.schema.json#/$defs/entry" }
+        },
+        "facts": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "$ref": "package.schema.json#/$defs/fact",
+            "type": "object",
+            "required": ["scope"],
+            "properties": {
+              "scope": {
+                "type": "object", "required": ["knowers"],
+                "properties": { "knowers": { "type": "array", "maxItems": 1 } }
+              }
+            }
+          }
+        },
+        "positions": { "$ref": "#/$defs/positions" },
+        "factPositions": { "$ref": "#/$defs/positions" }
+      }
+    },
+    "positions": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+    },
+    "worldPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "format", "world", "volumes"],
+      "properties": {
+        "kind": { "const": "world-pack" },
+        "format": { "const": "1.0" },
+        "world": { "$ref": "shared.schema.json#/$defs/world" },
+        "volumes": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "$ref": "shared.schema.json#/$defs/volume" },
+              { "$ref": "#/$defs/volumeHeader" }
+            ]
+          }
+        }
+      }
+    },
+    "volumeHeader": {
+      "description": "仅在卷内全部内容都随角色卡保存时使用，合并后必须是完整分卷。",
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "format", "id", "revision", "world", "title"],
+      "properties": {
+        "kind": { "const": "volume" },
+        "format": { "const": "1.0" },
+        "id": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "package.schema.json#/$defs/positiveInteger" },
+        "world": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "package.schema.json#/$defs/text" }
+      }
+    },
+    "player": {
+      "type": "object", "additionalProperties": false, "required": ["person"],
+      "properties": {
+        "person": { "$ref": "#/$defs/id" },
+        "flags": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/id" } },
+        "placeCues": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "cues"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "cues": {
+                "type": "array", "minItems": 1, "maxItems": 32,
+                "items": { "type": "string", "pattern": "\\S", "maxLength": 80 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

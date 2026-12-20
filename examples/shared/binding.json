@@ -1,0 +1,28 @@
+{
+  "kind": "binding",
+  "format": "1.0",
+  "id": "night-show",
+  "revision": 1,
+  "world": {
+    "id": "harbor",
+    "revision": 1
+  },
+  "roles": [
+    {
+      "card": {
+        "id": "stage-light",
+        "revision": 1
+      },
+      "character": "lead",
+      "person": "cen"
+    },
+    {
+      "card": {
+        "id": "dock-film",
+        "revision": 1
+      },
+      "character": "lead",
+      "person": "qiao"
+    }
+  ]
+}

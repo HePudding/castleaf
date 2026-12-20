@@ -1,0 +1,53 @@
+{
+  "kind": "volume",
+  "format": "1.0",
+  "id": "log",
+  "revision": 1,
+  "world": "harbor",
+  "title": "旧船坞纪事",
+  "sources": [
+    {
+      "id": "night",
+      "title": "旧船坞夜班簿",
+      "locator": "灯港故事 1 · 主线第 2 场，幕布后"
+    },
+    {
+      "id": "su.note",
+      "title": "苏姨的回信",
+      "locator": "灯港故事 1 · 主线第 5 场，信封内页"
+    },
+    {
+      "id": "booth",
+      "title": "交接本",
+      "locator": "灯港故事 1 · 放映室第 7 页"
+    }
+  ],
+  "events": [
+    {
+      "id": "knock",
+      "branch": "main",
+      "tick": 2,
+      "participants": [
+        "cen",
+        "qiao"
+      ],
+      "summary": "散场时苏姨在台阶下等孙女。岑灯看见了，隔墙轻敲两下，乔野等到小姑娘跑回来才收片。两人约定，以后两下表示再等一会儿。乔野当夜没看见台阶。",
+      "sources": [
+        "night"
+      ]
+    },
+    {
+      "id": "letter",
+      "branch": "main",
+      "tick": 5,
+      "participants": [
+        "su",
+        "qiao"
+      ],
+      "summary": "苏姨写信告诉乔野，那晚等在台阶下的是自己，孙女跑回去捡掉下的银扣。乔野读了信。",
+      "sources": [
+        "su.note"
+      ]
+    }
+  ]
+}

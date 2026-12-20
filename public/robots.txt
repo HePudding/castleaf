@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rpworld.pages.dev/sitemap.xml

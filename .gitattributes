@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.chr text eol=lf
+*.wld text eol=lf
+*.zip binary

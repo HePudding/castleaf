@@ -1,0 +1,63 @@
+{
+  "format": "1.0",
+  "profiles": [
+    {
+      "character": "cen",
+      "skills": [
+        {
+          "activity": "software.write",
+          "description": "岑灯给小剧场写换光和排班程序，会处理临时换班和重复登记。",
+          "level": "independent",
+          "willing": true
+        },
+        {
+          "activity": "software.test",
+          "description": "她会给换光和排班程序写自动化测试，尤其爱试演员提前出场、临时返场这些打乱节奏的情况。",
+          "level": "independent",
+          "willing": true
+        },
+        {
+          "activity": "design.review",
+          "description": "看设计稿时，她会先找出最抢眼的地方，再看观众会不会因此错过真正要紧的提示。",
+          "level": "independent",
+          "willing": true
+        },
+        {
+          "activity": "message.send",
+          "description": "她熟悉剧场的联络方式，也愿意帮人斟酌措辞，但不愿替别人把消息发出去。",
+          "level": "independent",
+          "willing": false
+        }
+      ]
+    },
+    {
+      "character": "qiao",
+      "skills": [
+        {
+          "activity": "software.write",
+          "description": "乔野想让放映机自己记住每次停片的位置，愿意从头学写程序，眼下还没写过一行代码。",
+          "level": "untrained",
+          "willing": true
+        },
+        {
+          "activity": "software.test",
+          "description": "她很想弄清程序出了岔子该怎么查，还没学过软件测试。",
+          "level": "untrained",
+          "willing": true
+        },
+        {
+          "activity": "design.review",
+          "description": "有人带着她逐项看海报时，她能从排队买票的观众那头想，指出哪些场次容易看串。",
+          "level": "guided",
+          "willing": true
+        },
+        {
+          "activity": "message.send",
+          "description": "她常给放映队发改场通知，发出前习惯再对一遍收件人、船期和开场时间。",
+          "level": "independent",
+          "willing": true
+        }
+      ]
+    }
+  ]
+}

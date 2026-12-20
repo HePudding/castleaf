@@ -1,0 +1,28 @@
+{
+  "name": "castleaf",
+  "private": true,
+  "version": "1.0.0-rc.5",
+  "description": "CastLeaf · AI 角色扮演、角色卡与共享世界书开放规范",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HePudding/castleaf.git"
+  },
+  "homepage": "https://rpworld.pages.dev/",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "test": "node scripts/check.mjs",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "pack:zip": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "fflate": "0.8.4",
+    "vitepress": "1.6.4"
+  },
+  "overrides": {
+    "vite": "6.4.6"
+  }
+}

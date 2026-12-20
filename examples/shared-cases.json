@@ -1,0 +1,21 @@
+[
+  {"id":"S01","speaker":"qiao","tick":1,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":["cen"],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["light","q.habit"]},
+  {"id":"S02","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"private","cast":["cen"],"focus":[],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["c.habit","c.wait","light"]},
+  {"id":"S03","speaker":"qiao","tick":3,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":[],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["light","q.habit","q.heard"]},
+  {"id":"S04","speaker":"qiao","tick":5,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":[],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["light","q.habit","q.heard","q.letter"]},
+  {"id":"S05","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"group","cast":["cen","qiao"],"focus":[],"flags":[],"topics":[],"evidence":[],"required":["c.habit","c.trust","light"]},
+  {"id":"S06","speaker":"qiao","tick":3,"branch":"main","place":"hall","channel":"group","cast":["cen","qiao"],"focus":[],"flags":[],"topics":[],"evidence":[],"required":["light","q.habit","q.signal"]},
+  {"id":"S07","speaker":"qiao","tick":5,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":[],"flags":[],"topics":[],"evidence":[],"required":["light","q.habit"]},
+  {"id":"S08","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"private","cast":["cen"],"focus":["qiao"],"flags":[],"topics":[],"evidence":[],"required":["c.habit","c.trust","light"]},
+  {"id":"S09","speaker":"qiao","tick":3,"branch":"main","place":"pier","channel":"private","cast":["qiao"],"focus":[],"flags":["on.shift","tide.high"],"topics":[],"evidence":[],"required":["boat","cover","light","q.habit","q.reel"]},
+  {"id":"S10","speaker":"cen","tick":3,"branch":"main","place":"pier","channel":"private","cast":["cen"],"focus":[],"flags":["on.shift","tide.high"],"topics":[],"evidence":[],"required":["c.habit","c.watch","cover","light"]},
+  {"id":"S11","speaker":"qiao","tick":5,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":[],"flags":[],"topics":[],"evidence":["q.button"],"required":["light","q.button","q.habit"]},
+  {"id":"S12","speaker":"qiao","tick":5,"branch":"main","place":"hall","channel":"group","cast":["cen","qiao"],"focus":[],"flags":[],"topics":["letter.words"],"evidence":[],"required":["light","q.habit","q.signal"]},
+  {"id":"S13","speaker":"qiao","tick":5,"branch":"other","place":"hall","channel":"group","cast":["cen","qiao"],"focus":[],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["light","q.habit"]},
+  {"id":"S14","speaker":"qiao","tick":5,"branch":"main","place":"pier","channel":"group","cast":["cen","qiao"],"focus":[],"flags":["on.shift","tide.high"],"topics":["boat.last","pause.origin"],"evidence":[],"required":["boat","cover","light","q.habit","q.heard","q.letter","q.reel","q.signal"]},
+  {"id":"S15","speaker":"cen","tick":5,"branch":"main","place":"hall","channel":"private","cast":["cen"],"focus":[],"flags":[],"topics":[],"evidence":["c.words"],"required":["c.habit","c.words","light"]},
+  {"id":"S16","speaker":"qiao","tick":5,"branch":"main","place":"hall","channel":"private","cast":["qiao"],"focus":["su"],"flags":[],"topics":[],"evidence":[],"required":["light","q.habit"]},
+  {"id":"S17","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"group","cast":["cen","qiao"],"focus":[],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["c.habit","c.public","c.trust","light"]},
+  {"id":"S18","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"private","cast":["cen"],"focus":["qiao"],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["c.habit","c.trust","c.wait","light"],"listeners":[]},
+  {"id":"S19","speaker":"cen","tick":3,"branch":"main","place":"hall","channel":"private","cast":["cen"],"focus":["qiao"],"flags":[],"topics":["pause.origin"],"evidence":[],"required":["c.habit","c.trust","light"],"listeners":["qiao"]}
+]
