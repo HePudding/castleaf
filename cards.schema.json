@@ -26,6 +26,7 @@
               "type": "object",
               "properties": {
                 "spec.agent": { "$ref": "agent.schema.json" },
+                "ing.pudding.vita.release": { "$ref": "#/$defs/release" },
                 "ing.pudding.vita.player": { "$ref": "#/$defs/player" }
               }
             }
@@ -106,6 +107,14 @@
         "revision": { "$ref": "package.schema.json#/$defs/positiveInteger" },
         "world": { "$ref": "#/$defs/id" },
         "title": { "$ref": "package.schema.json#/$defs/text" }
+      }
+    },
+    "release": {
+      "type": "object", "additionalProperties": false, "required": ["publicKey", "worldSha256", "signature"],
+      "properties": {
+        "publicKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+        "worldSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
       }
     },
     "player": {

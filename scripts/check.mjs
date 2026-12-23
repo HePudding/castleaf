@@ -77,6 +77,23 @@ for (const name of ['cen', 'qiao']) {
   }
 }
 
+// Check only the optional release metadata's shape. Signature verification
+// requires the paired world and is the importing application's responsibility.
+const example = json('examples/cards/cen.chr')
+const validateCards = ajv.getSchema(schema('cards'))
+const release = { publicKey: 'A'.repeat(43), worldSha256: 'a'.repeat(64), signature: 'A'.repeat(86) }
+for (const [metadata, valid] of [
+  [release, true],
+  [{ ...release, publicKey: release.publicKey + '=' }, false],
+  [{ ...release, worldSha256: 'A'.repeat(64) }, false],
+  [{ ...release, signature: 'short' }, false],
+  [{ publicKey: release.publicKey, worldSha256: release.worldSha256 }, false],
+  [{ ...release, extra: true }, false],
+]) {
+  example.card.extensions['ing.pudding.vita.release'] = metadata
+  assert.equal(validateCards(example), valid, 'Unexpected result for release metadata ' + JSON.stringify(metadata))
+}
+
 for (const [file, prefix, count] of [['cases', 'A', 20], ['shared-cases', 'S', 19]]) {
   const cases = index(json('examples/' + file + '.json'))
   for (let i = 1; i <= count; i++) assert.ok(cases.has(prefix + String(i).padStart(2, '0')))

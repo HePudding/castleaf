@@ -4,19 +4,41 @@
 
 ## Download a pair
 
-Choose the [Cen example](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) or the [Qiao example](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip). Import the ZIP directly if the app supports it. You can also extract the <a href="../examples/cards/cen.chr" download>character card</a> and <a href="../examples/cards/harbor.wld" download>world card</a> and open them separately.
+Choose the [Cen example](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/cen.zip) or the [Qiao example](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/qiao.zip). Import the ZIP directly if the app supports it. You can also extract the <a href="../examples/cards/cen.chr" download>character card</a> and <a href="../examples/cards/harbor.wld" download>world card</a> and open them separately.
 
 Both ZIPs contain the same world card. A Vita extension in <a href="../examples/cards/cen.chr" download>Cen's card</a> casts you, the person at the screen, as Qiao. <a href="../examples/cards/qiao.chr" download>Qiao's card</a> leaves your identity open. The examples are in Chinese.
 
 ## Try it in Vita
 
-- **Existing Bot.** Select the name above the chat. In the right panel, go to **Details → Character and world → Import cards**. Check the preview and choose **Apply cards**. You can switch between work and immersive modes there, replace cards or remove them. The Bot keeps its name, memories and conversation history. With only one card left, it pauses roleplay and continues in ordinary chat.
-- **New Bot.** Choose **Import character** during creation. Pick a ZIP or a pair of files. Check the character, world and your role. Saving happens when you choose **Create**. You can also start with an ordinary Bot and add cards later.
-- **Ask Vita.** Attach the files in a private conversation with Vita itself and say “Replace Mira's cards with this pair and switch to immersive mode.” Manage cards for private Bots yourself in their details.
+**Saving a character card permanently binds that character to the Bot.** You can switch between versions of that character. You cannot replace or remove the character. Create a separate Bot for another character. Ordinary Bots can stay card-free.
 
-When you first choose a character card, Vita can reuse a local world card if exactly one matches the ID and revision. Replacing one card keeps the other. To change worlds, select both matching files or a ZIP together.
+- **First import.** Select the name above the chat, then **Details → Character and world → Import cards** on the right. Choose a ZIP or both files. Check the character, world and your role before selecting **Apply cards**. For a new Bot, choose **Import character** during creation. Vita can reuse a single installed world matching the source, ID and revision.
+- **Install a new version.** Select **Update cards** and choose the new character file. If it needs a newer world, include the matching world file or use a ZIP. Review the old and new versions and select **Update character**. The Bot keeps its name, mode, memories and chat history. Other Bots stay on their own versions.
+- **If an update causes problems.** To go back from v5 to v4, choose v4 in **Version history**, check both cards and select **Switch to v4**. Vita keeps v5 in your history so you can switch back. If v4 is missing, open **Update cards** and choose the original ZIP or matching files.
+- **Pause roleplay.** Remove the world card to continue in ordinary chat. Restore the matching world to resume. The character stays bound even if you saved it alone. With both cards present, use the right panel to switch between work and immersive modes.
+- **Ask Vita.** Attach the files in a direct chat with Vita and say “Update Mira’s character card from these files and keep the current mode.” Manage private Bots yourself in the details panel. You can also say “Switch Mira’s character card back to version 4.” A saved version needs no attachment.
 
 Ask Qiao “Who was waiting for whom that night?” She heard the knocks and learned the identity of the person waiting from a letter later. Sharing a world with Cen gives her no access to Cen's first-person memories.
+
+## Publish a new version of the same character
+
+Suppose the character goes from version 4 to 5. If you only edited dialogue, the world can stay at version 3.
+
+1. Keep `card.id`, `binding.id`, `binding.world.id`, `binding.roles[0].character` and `binding.roles[0].person` unchanged. Filenames and display names do not establish identity.
+2. Set both `card.revision` and `binding.roles[0].card.revision` to `5`. Increment `binding.revision`. The character’s personal knowledge belongs to this release too. Leave `format` unchanged.
+3. If you also revise the world, increment the affected volume and world revisions as described in L08. Match `binding.world.revision` to the new `world.revision` and distribute the two cards together. New releases must keep the same or a newer world revision. Restoring a previous character version can bring back its original world.
+
+Importing identical content twice has no effect. Object key order does not matter, but array order and text do. If the same version has different content, a binding fails validation or the save fails, the installed version remains active. Each Bot has its own history. Switching preserves its current mode and memories. If roleplay is paused, it stays paused. If an older record lacks its matching world, import the original ZIP.
+
+### Optional release signatures
+
+You can update unsigned local cards manually. File IDs alone cannot prove authorship. Only use files you trust. At the first signed import, compare the key fingerprint with the publisher’s. All updates must use that key. Multiple sites can distribute the same signed release. Renaming a file, changing the download URL or stripping the signature cannot change publishers. Local unsigned cards and signed cards have separate update histories.
+
+A publishing tool can add `ing.pudding.vita.release` under `card.extensions`. It contains exactly three fields. The publisher keeps the private key.
+
+- `publicKey` is the raw 32-byte Ed25519 public key. Vita displays its SHA-256 fingerprint.
+- `worldSha256` is the SHA-256 digest of the entire world file, canonicalized according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785.html) and encoded as UTF-8. Use 64 lowercase hexadecimal digits.
+- `signature` is the 64-byte Ed25519 signature. Fill in the other two fields and omit only the signature field. Concatenate `CastLeaf/character-release/1`, a single line feed byte `0x0A` and the UTF-8 bytes of the entire character file canonicalized as above. Sign the result. Encode the public key and signature with unpadded Base64url.
 
 ## Divide the material
 

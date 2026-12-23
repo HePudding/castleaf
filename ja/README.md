@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://castleaf.pudding.ing/ja/">オンラインで読む</a> ·
-  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">リリース候補版 1.0.0-rc.5</a> ·
+  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.6">リリース候補版 1.0.0-rc.6</a> ·
   <a href="https://castleaf.pudding.ing/README">简体中文</a> ·
   <a href="https://castleaf.pudding.ing/en/README">English</a> ·
   <a href="https://castleaf.pudding.ing/ko/README">한국어</a>
@@ -24,8 +24,8 @@ CastLeaf は AI ロールプレイのオープン仕様です。世界の日常�
 
 | ダウンロード | 質問の例 | 確認すること |
 | --- | --- | --- |
-| [岑灯と灯港](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) | 古い船着き場での夜勤は、何を担当しているの？ | 自分の役目を説明し、最後の一人が足元を確かめて降りるまで明かりを残す。 |
-| [乔野と灯港](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip) | 映写室から階段の下の人が見えたの？ | その晩聞いた音と、後で手紙を読んで知ったことを区別する。 |
+| [岑灯と灯港](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/cen.zip) | 古い船着き場での夜勤は、何を担当しているの？ | 自分の役目を説明し、最後の一人が足元を確かめて降りるまで明かりを残す。 |
+| [乔野と灯港](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/qiao.zip) | 映写室から階段の下の人が見えたの？ | その晩聞いた音と、後で手紙を読んで知ったことを区別する。 |
 
 <a href="../examples/cards/cen.chr" download>cen.chr</a>、<a href="../examples/cards/qiao.chr" download>qiao.chr</a>、<a href="../examples/cards/harbor.wld" download>harbor.wld</a> はどれも UTF-8 の JSON です。テキストエディターで開いて編集できます。仕様全体の ZIP は閲覧・開発用です。キャラクターを読み込むときは表の小さな ZIP を使ってください。
 
@@ -77,4 +77,4 @@ npm run dev
 
 仕様の原文は簡体字中国語です。[問題の報告](https://github.com/HePudding/castleaf/issues)や[修正の提案](CONTRIBUTING.md)には、人物の知識、同席者、期待する応答が分かる公開可能な最小の例を添えてください。
 
-**仕様 1.0.0-rc.5（リリース候補版）** · ファイル形式 1.0 · [仕様一覧と変更履歴](REFERENCE.md) · [MIT ライセンス](https://github.com/HePudding/castleaf/blob/main/LICENSE)
+**仕様 1.0.0-rc.6（リリース候補版）** · ファイル形式 1.0 · [仕様一覧と変更履歴](REFERENCE.md) · [MIT ライセンス](https://github.com/HePudding/castleaf/blob/main/LICENSE)

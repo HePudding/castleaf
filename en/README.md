@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://castleaf.pudding.ing/en/">Read online</a> ·
-  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">Downloads</a> ·
+  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.6">Downloads</a> ·
   <a href="https://castleaf.pudding.ing/README">简体中文</a> ·
   <a href="https://castleaf.pudding.ing/ja/README">日本語</a> ·
   <a href="https://castleaf.pudding.ing/ko/README">한국어</a>
@@ -24,8 +24,8 @@ Import either ZIP in an application that supports CastLeaf card pairs. Both exam
 
 | Download | Ask | Look for |
 | --- | --- | --- |
-| [Cen and the harbor](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) | What do you do on the night shift at the old dock? | Cen keeps the stairs lit until the last person has made it down safely. |
-| [Qiao and the harbor](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip) | Could you see who was waiting from the projection booth? | Qiao distinguishes what she heard that night from what she read later. |
+| [Cen and the harbor](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/cen.zip) | What do you do on the night shift at the old dock? | Cen keeps the stairs lit until the last person has made it down safely. |
+| [Qiao and the harbor](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/qiao.zip) | Could you see who was waiting from the projection booth? | Qiao distinguishes what she heard that night from what she read later. |
 
 Each ZIP contains one `.chr` and one `.wld`. Open <a href="../examples/cards/cen.chr" download>cen.chr</a>, <a href="../examples/cards/qiao.chr" download>qiao.chr</a> or <a href="../examples/cards/harbor.wld" download>harbor.wld</a> in a text editor to inspect the UTF-8 JSON. The full source archive is for authors and developers.
 
@@ -73,4 +73,4 @@ npm run dev
 
 The normative text is in Chinese. [Report an issue](https://github.com/HePudding/castleaf/issues) or [contribute a change](CONTRIBUTING.md) with a small example you can share publicly.
 
-**Specification 1.0.0-rc.5 (release candidate)** · File format 1.0 · [Reference and changes](REFERENCE.md) · [MIT license](https://github.com/HePudding/castleaf/blob/main/LICENSE)
+**Specification 1.0.0-rc.6 (release candidate)** · File format 1.0 · [Reference and changes](REFERENCE.md) · [MIT license](https://github.com/HePudding/castleaf/blob/main/LICENSE)

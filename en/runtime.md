@@ -1,6 +1,6 @@
 # How an application prepares material and generates a reply
 
-Version 1.0.0-rc.5
+Version 1.0.0-rc.6
 
 The application validates content, retrieves it locally, and checks permissions. Before a character speaks, gather the material the character can use now. Decide what the model may receive and what the recipients may hear. A turn is one character’s response to one input. Count turns separately for each character in a group chat.
 

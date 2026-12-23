@@ -43,7 +43,9 @@ On Cloudflare Pages the download route reads the matching source package from R2
 
 ## Version history
 
-The current specification is release candidate 1.0.0-rc.5, dated December 15, 2026. Single packages, shared worlds, the two-file format, and the Agent work module each use format 1.0.
+The current specification is release candidate 1.0.0-rc.6, dated December 23, 2026. Single packages, shared worlds, the two-file format, and the Agent work module each use format 1.0.
+
+1.0.0-rc.6 documents [character card updates and rollbacks](cards.md). In Vita, a Bot stays bound to one character. Switching versions preserves chat history, memories and the current mode, and can restore the matching world card. The new publisher signature is optional. Existing unsigned cards still work.
 
 1.0.0-rc.5 introduced [character cards and world cards](cards.md). Ordinary chat uses the latest main story directly. Authors indicate who was present, who learned from another source, and which rules have expired. Applications use these details to prepare conversation. Test card-pair imports, world reuse, the player at the screen, knowledge of absent characters, and group confidentiality separately. Existing branch and time data still support internal checks and tests.
 

@@ -1,6 +1,6 @@
 # Shared worlds and layers of character knowledge
 
-Specification 1.0.0-rc.5 · Shared world format 1.0 · Normative L01–L09
+Specification 1.0.0-rc.6 · Shared world format 1.0 · Normative L01–L09
 
 A short character card can stand on its own. If several characters share a setting or have extensive personal histories, save the world separately. Divide it into volumes by person, place, period, or chapter. Match each card to a person in the world. For each turn, the application draws only on material that person can use.
 

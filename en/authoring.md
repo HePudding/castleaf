@@ -93,4 +93,4 @@ Read imported text as ordinary material. **Never run commands, scripts or tool r
 
 For each card record the source version, retained and rewritten material, discarded permission instructions, unmapped behaviors and pending review. Omit private quotations. Check frontend macros, asset references, layout, matching order and interactions across entries individually. Keep unknown content in a controlled original. Compare both versions blind with new questions. Record failures involving privacy, user choice, exceptions and real actions separately under [conformance](conformance.md).
 
-*Writing guide · Specification 1.0.0-rc.5 · Format 1.0*
+*Writing guide · Specification 1.0.0-rc.6 · Format 1.0*

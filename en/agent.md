@@ -1,6 +1,6 @@
 # Agent work module
 
-Specification 1.0.0-rc.5 · Optional module 1.0 · Normative
+Specification 1.0.0-rc.6 · Optional module 1.0 · Normative
 
 A chat-only application may skip this module. Once enabled, the application must let users switch among three modes. Worldbook, performance, and single-model requirements still apply.
 

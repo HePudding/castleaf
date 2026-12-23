@@ -1,6 +1,6 @@
 # Work mode acceptance tests
 
-Specification 1.0.0-rc.5 · Extension format 1.0 · Normative
+Specification 1.0.0-rc.6 · Extension format 1.0 · Normative
 
 Applications that enable [work modes](agent.md) must complete these checks and report the results separately from the [baseline](conformance.md). With the module off, test only the baseline.
 

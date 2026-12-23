@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
 const dist = new URL('.vitepress/dist/', root)
-const { homepage } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
+const { homepage, version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
 const read = name => readFileSync(new URL(name, dist), 'utf8')
 const locales = new Map([['zh-CN', ''], ['en', 'en/'], ['ja', 'ja/'], ['ko', 'ko/']])
 const slugs = readdirSync(root).filter(name => name.endsWith('.md') && name !== 'README.en.md')
@@ -13,6 +13,8 @@ const pages = new Map()
 const headings = new Map()
 const chunks = readdirSync(new URL('assets/chunks/', dist))
 let links = 0
+
+assert.ok(read('_worker.js').includes(`const version = '${version}'`), 'Download worker release version')
 
 for (const [lang, prefix] of locales) {
   const key = prefix.slice(0, -1) || 'root'
@@ -29,6 +31,12 @@ for (const [lang, prefix] of locales) {
     assert.ok(sitemap.has(url.href), path + ' sitemap')
     assert.ok(html.includes('rel="canonical" href="' + url.href + '"'), path + ' canonical link')
     assert.ok(html.includes('href="/download/castleaf.zip"'), path + ' ZIP')
+    if (slug === 'README' || slug === 'cards') {
+      for (const sample of ['cen', 'qiao']) {
+        const url = `https://github.com/HePudding/castleaf/releases/download/v${version}/${sample}.zip`
+        assert.ok(main.includes('href="' + url + '"'), path + ' → ' + url)
+      }
+    }
     for (const [alternate, dir] of [...locales, ['x-default', '']]) {
       const href = new URL(dir + slug, homepage).href
       assert.ok(html.includes('hreflang="' + alternate + '" href="' + href + '"'), path + ' → ' + href)

@@ -1,6 +1,6 @@
 # Roleplay requirements
 
-Specification 1.0.0-rc.5 · Format 1.0 · Normative
+Specification 1.0.0-rc.6 · Format 1.0 · Normative
 
 This chapter governs what participants can see or hear, including dialogue, narration, gestures and reports on real work. For model inputs and authorization checks, see [runtime requirements](runtime.md).
 

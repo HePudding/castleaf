@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://castleaf.pudding.ing/">在线阅读</a> ·
-  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">下载候选版 1.0.0-rc.5</a> ·
+  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.6">下载候选版 1.0.0-rc.6</a> ·
   <a href="https://castleaf.pudding.ing/en/README">English</a> ·
   <a href="https://castleaf.pudding.ing/ja/README">日本語</a> ·
   <a href="https://castleaf.pudding.ing/ko/README">한국어</a>
@@ -24,8 +24,8 @@ CastLeaf 是一套开放的 AI 角色扮演规范。用一张**世界卡**（`.w
 
 | 下载 | 可以这样问 | 看看角色能否做到 |
 | --- | --- | --- |
-| [岑灯 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) | 在旧船坞值晚班，你负责什么？ | 说出自己的值班职责，知道最后一个人走稳有多重要。 |
-| [乔野 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip) | 你从放映室看见台阶下的人了吗？ | 分清那晚听到的声音和后来读到的信。 |
+| [岑灯 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/cen.zip) | 在旧船坞值晚班，你负责什么？ | 说出自己的值班职责，知道最后一个人走稳有多重要。 |
+| [乔野 + 灯港世界卡](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/qiao.zip) | 你从放映室看见台阶下的人了吗？ | 分清那晚听到的声音和后来读到的信。 |
 
 只想看文件？直接打开 <a href="./examples/cards/cen.chr" download>cen.chr</a>、<a href="./examples/cards/qiao.chr" download>qiao.chr</a> 和 <a href="./examples/cards/harbor.wld" download>harbor.wld</a>。两种文件都是 UTF-8 JSON，用文本编辑器就能改。整套规范的源码 ZIP 用于阅读和开发，导入角色请选上表的小包。
 
@@ -77,4 +77,4 @@ npm run dev
 
 欢迎[提交问题](https://github.com/HePudding/castleaf/issues)或[参与修订](CONTRIBUTING.md)。反馈时写明角色知道什么、现场有谁、你预期它怎么回应。请使用可公开的最小示例。
 
-**规范 1.0.0-rc.5（候选版）** · 文件格式 1.0 · [规范索引与版本记录](REFERENCE.md) · [MIT 许可证](https://github.com/HePudding/castleaf/blob/main/LICENSE)
+**规范 1.0.0-rc.6（候选版）** · 文件格式 1.0 · [规范索引与版本记录](REFERENCE.md) · [MIT 许可证](https://github.com/HePudding/castleaf/blob/main/LICENSE)

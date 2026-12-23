@@ -1,6 +1,6 @@
 # Shared world acceptance tests
 
-Specification 1.0.0-rc.5 · Shared world format 1.0 · Normative
+Specification 1.0.0-rc.6 · Shared world format 1.0 · Normative
 
 Report results separately for world content, readers and writers, applications, and model performance under [L01–L09](shared-world.md) and [C01–C06](conformance.md). An application using only single packages in format 1.0 may claim just that capability. To claim shared world support, it must support standalone worlds, layered personal material, explicit bindings, and multiple people sharing one world. Run these checks with additional models off as well.
 

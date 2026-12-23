@@ -1,7 +1,7 @@
 {
   "name": "castleaf",
   "private": true,
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.6",
   "description": "CastLeaf · AI 角色扮演、角色卡与共享世界书开放规范",
   "license": "MIT",
   "repository": {

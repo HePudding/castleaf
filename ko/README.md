@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://castleaf.pudding.ing/ko/">온라인 문서</a> ·
-  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.5">출시 후보 1.0.0-rc.5</a> ·
+  <a href="https://github.com/HePudding/castleaf/releases/tag/v1.0.0-rc.6">출시 후보 1.0.0-rc.6</a> ·
   <a href="https://castleaf.pudding.ing/README">简体中文</a> ·
   <a href="https://castleaf.pudding.ing/en/README">English</a> ·
   <a href="https://castleaf.pudding.ing/ja/README">日本語</a>
@@ -24,8 +24,8 @@ CastLeaf의 두 카드 형식을 지원하는 앱에서 아래 ZIP 중 하나를
 
 | 다운로드 | 이렇게 물어보세요 | 확인할 점 |
 | --- | --- | --- |
-| [천덩과 등불항](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/cen.zip) | 옛 선착장에서 야간 근무할 때 무슨 일을 해? | 자신의 임무를 설명하고 마지막 사람이 계단을 안전하게 내려갈 때까지 조명을 켜 둡니다. |
-| [차오예와 등불항](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.5/qiao.zip) | 영사실에서 계단 아래에 있는 사람이 보였어? | 그날 밤 들은 소리와 나중에 편지로 알게 된 사실을 구분합니다. |
+| [천덩과 등불항](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/cen.zip) | 옛 선착장에서 야간 근무할 때 무슨 일을 해? | 자신의 임무를 설명하고 마지막 사람이 계단을 안전하게 내려갈 때까지 조명을 켜 둡니다. |
+| [차오예와 등불항](https://github.com/HePudding/castleaf/releases/download/v1.0.0-rc.6/qiao.zip) | 영사실에서 계단 아래에 있는 사람이 보였어? | 그날 밤 들은 소리와 나중에 편지로 알게 된 사실을 구분합니다. |
 
 <a href="../examples/cards/cen.chr" download>cen.chr</a>, <a href="../examples/cards/qiao.chr" download>qiao.chr</a>, <a href="../examples/cards/harbor.wld" download>harbor.wld</a>는 모두 UTF-8 JSON 파일이라 텍스트 편집기로 열고 고칠 수 있습니다. 전체 소스 ZIP은 문서를 읽거나 개발할 때 쓰세요. 캐릭터를 가져올 때는 위 표의 작은 ZIP을 쓰면 됩니다.
 
@@ -77,4 +77,4 @@ npm run dev
 
 명세의 기준이 되는 원문은 중국어 간체입니다. [문제 제보](https://github.com/HePudding/castleaf/issues)나 [수정 제안](CONTRIBUTING.md)에는 인물이 아는 것과 현장에 있던 사람, 기대한 답변을 담은 공개 가능한 최소 예시를 곁들여 주세요.
 
-**명세 1.0.0-rc.5(출시 후보)** · 파일 형식 1.0 · [명세 목록과 변경 이력](REFERENCE.md) · [MIT 라이선스](https://github.com/HePudding/castleaf/blob/main/LICENSE)
+**명세 1.0.0-rc.6(출시 후보)** · 파일 형식 1.0 · [명세 목록과 변경 이력](REFERENCE.md) · [MIT 라이선스](https://github.com/HePudding/castleaf/blob/main/LICENSE)
